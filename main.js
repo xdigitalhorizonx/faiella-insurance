@@ -21,9 +21,8 @@
   }
 
   // --- Lead form ---
-  // NOTE: This is a front-end demo handler. To receive submissions, set the
-  // form's `action` to a real endpoint (Formspree, Netlify Forms, your CRM,
-  // etc.) and remove the preventDefault below. See README for setup.
+  // Submits to /api/contact (Vercel function), which emails Daniel via Resend
+  // and sends the visitor a confirmation. See README for setup.
   var form = document.getElementById("leadForm");
   var note = document.getElementById("formNote");
   if (form) {
@@ -33,10 +32,49 @@
         form.reportValidity();
         return;
       }
-      var name = (document.getElementById("name") || {}).value || "there";
-      note.textContent =
-        "Thanks, " + name.split(" ")[0] + "! Daniel will reach out shortly. (Demo form — connect a backend to go live.)";
-      form.reset();
+      var btn = form.querySelector('button[type="submit"]');
+      var val = function (id) {
+        var el = document.getElementById(id);
+        return el ? el.value : "";
+      };
+      var data = {
+        name: val("name"),
+        phone: val("phone"),
+        email: val("email"),
+        interest: val("interest"),
+        message: val("message"),
+        company: val("company"),
+      };
+      btn.disabled = true;
+      note.classList.remove("lead__note--error");
+      note.textContent = "Sending…";
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+        .then(function (res) {
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (body) {
+              if (!res.ok) throw new Error(body.error || "");
+              var first = (data.name || "there").split(" ")[0];
+              note.textContent =
+                "Thanks, " + first + "! Your message is on its way — a confirmation is headed to your inbox, and Daniel will reach out shortly.";
+              form.reset();
+            });
+        })
+        .catch(function (err) {
+          note.classList.add("lead__note--error");
+          note.textContent =
+            (err && err.message) || "Something went wrong sending your message. Please call 775-315-5572.";
+        })
+        .then(function () {
+          btn.disabled = false;
+        });
     });
   }
 

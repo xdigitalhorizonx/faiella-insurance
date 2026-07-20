@@ -15,7 +15,8 @@ Fonts: Playfair Display + Inter (Google Fonts). The "DF" mark is inline SVG.
 ```
 index.html      # all markup
 styles.css      # design system + responsive layout
-main.js         # mobile nav + demo form handler
+main.js         # mobile nav + contact form handler
+api/contact.js  # Vercel serverless function — sends form emails via Resend
 favicon.svg     # DF monogram
 assets/         # headshot
 ```
@@ -48,11 +49,22 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - **Netlify:** drag-and-drop this folder onto https://app.netlify.com/drop.
 - **GitHub Pages:** make the repo public, then Settings → Pages → deploy from `main` / root.
 
-## Make the lead form real
-The form currently runs a front-end demo handler in `main.js`. To capture leads:
-1. Sign up for **Formspree** (or use **Netlify Forms**).
-2. Set `<form id="leadForm" action="https://formspree.io/f/XXXX" method="POST">`.
-3. Delete the `e.preventDefault()` block in `main.js`.
+## Contact form emails (Resend)
+The form posts to `/api/contact`, a Vercel serverless function that uses
+[Resend](https://resend.com) to:
+1. Email the submission to **daniel@faiellainsurance.com** (reply-to is set to
+   the visitor, so replying goes straight back to them).
+2. Send the visitor an automated "message received" confirmation from
+   **noreply@faiellainsurance.com**.
+
+Setup (one-time):
+1. In Resend, add and verify the **faiellainsurance.com** domain
+   (Domains → Add Domain → add the DNS records it shows).
+2. In Vercel → Project → **Settings → Environment Variables**, add
+   `RESEND_API_KEY` with your Resend API key (all environments), then redeploy.
+
+Optional: set `CONTACT_TO_EMAIL` to override the notification recipient.
+The API key lives only in Vercel env vars — never commit it to the repo.
 
 ## Things to swap before launch
 - [ ] Real headshot with the studio background cleaned up / on-brand

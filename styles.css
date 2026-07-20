@@ -131,9 +131,12 @@ em{font-style:italic;color:var(--gold)}
 .lead{background:var(--card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
 .field{margin-bottom:1.1rem}
 .field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:.4rem}
-.field input,.field select{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:inherit;color:var(--ink)}
-.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,161,90,.2)}
+.field input,.field select,.field textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:inherit;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,161,90,.2)}
+.field textarea{resize:vertical;min-height:6rem}
+.field--hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .lead__note{margin:.9rem 0 0;font-weight:600;color:#1a7a4f;text-align:center;min-height:1.2em}
+.lead__note--error{color:#b3261e}
 
 /* ===================== FOOTER ===================== */
 .footer{background:var(--footer);color:var(--lblue);padding-block:2.4rem}
