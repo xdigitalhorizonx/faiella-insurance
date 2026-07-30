@@ -67,7 +67,7 @@ em{font-style:italic;color:var(--gold)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.6rem}
 .hero__trust{font-size:.95rem;color:var(--lblue);margin:0}
 .hero__photo{margin:0;position:relative;border:6px solid var(--gold);border-radius:18px;box-shadow:var(--shadow);max-width:380px;justify-self:end}
-.hero__photo img{border-radius:12px;aspect-ratio:5/6;object-fit:cover;object-position:top center}
+.hero__photo img{border-radius:12px;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:top center}
 .hero__photo figcaption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.82rem;font-weight:600;padding:.5rem 1rem;border-radius:999px;white-space:nowrap}
 
 /* ===================== TRUST ===================== */
